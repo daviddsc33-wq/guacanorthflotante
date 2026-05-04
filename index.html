@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GuacaNorth</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #FEF3C7;
+        }
+        
+        .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+        
+        .hero-section {
+            min-height: 100vh;
+            background: #FEF3C7;
+            position: relative;
+        }
+        
+        .big-title {
+            font-size: 160px;
+            font-weight: 700;
+            color: #A8C686;
+            line-height: 0.9;
+            letter-spacing: -5px;
+        }
+        
+        .subtitle {
+            font-size: 100px;
+            font-weight: 700;
+            color: #E891A8;
+            line-height: 0.9;
+            margin-left: 80px;
+        }
+        
+        .product-float {
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 30px 60px rgba(0,0,0,0.2));
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .side-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #FCD34D;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 15px;
+            transition: transform 0.3s;
+        }
+        
+        .side-icon:hover {
+            transform: scale(1.1);
+        }
+        
+        .nav-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #2C5F2D;
+            opacity: 0.3;
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+        
+        .nav-dot.active {
+            opacity: 1;
+            background: #E891A8;
+        }
+        
+        .price-tab {
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            padding-bottom: 5px;
+            transition: all 0.3s;
+        }
+        
+        .price-tab.active,
+        .price-tab:hover {
+            border-bottom-color: #E891A8;
+        }
+        
+        .product-img {
+            width: 400px;
+            height: 400px;
+            object-fit: contain;
+        }
+        
+        .right-bg {
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 35%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(168, 198, 134, 0.3) 0%, rgba(168, 198, 134, 0.1) 100%);
+            border-radius: 200px 0 0 200px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO -->
+    <section class="hero-section">
+        <!-- Nav -->
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px 60px;">
+            <div style="font-size: 12px; font-weight: 600; color: #2C5F2D; letter-spacing: 2px;">FRESH FRUITS.</div>
+            <div style="display: flex; gap: 40px;">
+                <a href="#" style="text-decoration: none; color: #2C5F2D; font-size: 12px; font-weight: 600; letter-spacing: 1px; border-bottom: 2px solid #E891A8; padding-bottom: 4px;">SHOP</a>
+                <a href="#finca" style="text-decoration: none; color: #2C5F2D; font-size: 12px; font-weight: 600; letter-spacing: 1px;">ABOUT</a>
+                <a href="#blog" style="text-decoration: none; color: #2C5F2D; font-size: 12px; font-weight: 600; letter-spacing: 1px;">BLOG</a>
+                <a href="#contacto" style="text-decoration: none; color: #2C5F2D; font-size: 12px; font-weight: 600; letter-spacing: 1px;">CONTACT US</a>
+            </div>
+            <div style="display: flex; gap: 15px;">
+                <div style="width: 35px; height: 35px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                    <i class="fas fa-search" style="color: #2C5F2D; font-size: 14px;"></i>
+                </div>
+                <div style="width: 35px; height: 35px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                    <i class="fas fa-user" style="color: #2C5F2D; font-size: 14px;"></i>
+                </div>
+                <div style="width: 35px; height: 35px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: relative;" onclick="toggleCart()">
+                    <i class="fas fa-shopping-bag" style="color: #2C5F2D; font-size: 14px;"></i>
+                    <span id="cart-badge" style="position: absolute; top: -5px; right: -5px; background: #E891A8; color: white; width: 20px; height: 20px; border-radius: 50%; font-size: 11px; display: flex; align-items: center; justify-content: center; font-weight: bold;">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div style="display: flex; position: relative; padding: 40px 60px; height: calc(100vh - 100px);">
+            
+            <!-- Left Side -->
+            <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; position: relative; z-index: 10;">
+                
+                <!-- Dots -->
+                <div style="position: absolute; left: 20px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column;">
+                    <div class="nav-dot active" onclick="showProduct(0)"></div>
+                    <div class="nav-dot" onclick="showProduct(1)"></div>
+                    <div class="nav-dot" onclick="showProduct(2)"></div>
+                    <div class="nav-dot" onclick="showProduct(3)"></div>
+                </div>
+
+                <h1 class="big-title font-display">GUACA</h1>
+                <h2 class="subtitle font-display">north</h2>
+
+                <div style="margin-top: 40px; max-width: 450px; margin-left: 40px;">
+                    <h3 id="prod-title" style="font-size: 24px; color: #2C5F2D; margin-bottom: 15px; font-weight: 600;">Reserva tus aguacates</h3>
+                    <p id="prod-desc" style="font-size: 14px; color: #666; line-height: 1.6; margin-bottom: 25px;">Aguacates Hass seleccionados a mano especialmente para tu familia. Cultivados en Cantabria con métodos sostenibles.</p>
+                    
+                    <!-- Countdown -->
+                    <div id="countdown" style="display: flex; gap: 20px; margin-bottom: 30px; background: white; padding: 20px 25px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: fit-content;">
+                        <div style="text-align: center;">
+                            <div id="cd-days" style="font-size: 28px; font-weight: 700; color: #E891A8; font-family: 'Fredoka', sans-serif;">15</div>
+                            <div style="font-size: 10px; color: #666; text-transform: uppercase;">Días</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div id="cd-hours" style="font-size: 28px; font-weight: 700; color: #E891A8; font-family: 'Fredoka', sans-serif;">08</div>
+                            <div style="font-size: 10px; color: #666; text-transform: uppercase;">Horas</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div id="cd-min" style="font-size: 28px; font-weight: 700; color: #E891A8; font-family: 'Fredoka', sans-serif;">45</div>
+                            <div style="font-size: 10px; color: #666; text-transform: uppercase;">Min</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div id="cd-sec" style="font-size: 28px; font-weight: 700; color: #E891A8; font-family: 'Fredoka', sans-serif;">30</div>
+                            <div style="font-size: 10px; color: #666; text-transform: uppercase;">Seg</div>
+                        </div>
+                    </div>
+
+                    <!-- Prices -->
+                    <div id="prices" style="display: flex; gap: 30px; margin-bottom: 30px;">
+                        <div class="price-tab active" onclick="selectPrice(0)">
+                            <div style="font-size: 28px; font-weight: 700; color: #2C5F2D; font-family: 'Fredoka', sans-serif;">12€</div>
+                            <div style="font-size: 11px; color: #999;">1 kg</div>
+                        </div>
+                        <div class="price-tab" onclick="selectPrice(1)">
+                            <div style="font-size: 28px; font-weight: 700; color: #2C5F2D; font-family: 'Fredoka', sans-serif;">22€</div>
+                            <div style="font-size: 11px; color: #999;">2 kg</div>
+                        </div>
+                        <div class="price-tab" onclick="selectPrice(2)">
+                            <div style="font-size: 28px; font-weight: 700; color: #2C5F2D; font-family: 'Fredoka', sans-serif;">45€</div>
+                            <div style="font-size: 11px; color: #999;">5 kg</div>
+                        </div>
+                        <div class="price-tab" onclick="selectPrice(3)">
+                            <div style="font-size: 28px; font-weight: 700; color: #2C5F2D; font-family: 'Fredoka', sans-serif;">80€</div>
+                            <div style="font-size: 11px; color: #999;">10 kg</div>
+                        </div>
+                    </div>
+
+                    <button onclick="addToCart()" style="background: #E891A8; color: white; border: none; padding: 18px 50px; border-radius: 30px; font-size: 14px; font-weight: 600; letter-spacing: 1px; cursor: pointer; text-transform: uppercase; box-shadow: 0 4px 15px rgba(232, 145, 168, 0.4); transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">Add to Cart</button>
+
+                    <!-- Arrows -->
+                    <div style="display: flex; gap: 15px; margin-top: 40px;">
+                        <button onclick="prevProduct()" style="width: 45px; height: 45px; border-radius: 50%; border: 2px solid #2C5F2D; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s;" onmouseover="this.style.background='#2C5F2D'; this.querySelector('i').style.color='white'" onmouseout="this.style.background='transparent'; this.querySelector('i').style.color='#2C5F2D'">
+                            <i class="fas fa-arrow-left" style="color: #2C5F2D; font-size: 14px;"></i>
+                        </button>
+                        <button onclick="nextProduct()" style="width: 45px; height: 45px; border-radius: 50%; border: 2px solid #2C5F2D; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s;" onmouseover="this.style.background='#2C5F2D'; this.querySelector('i').style.color='white'" onmouseout="this.style.background='transparent'; this.querySelector('i').style.color='#2C5F2D'">
+                            <i class="fas fa-arrow-right" style="color: #2C5F2D; font-size: 14px;"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center Image -->
+            <div style="position: absolute; left: 40%; top: 55%; transform: translate(-50%, -50%); z-index: 5;">
+                <img id="main-img" src="https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?w=400&h=400&fit=crop" class="product-float product-img" alt="Producto" style="border-radius: 20px;">
+            </div>
+
+            <!-- Right Side -->
+            <div class="right-bg"></div>
+            
+            <!-- Side Icons -->
+            <div style="position: absolute; right: 40px; top: 50%; transform: translateY(-50%); z-index: 20;">
+                <div class="side-icon">
+                    <i class="fas fa-search" style="color: #2C5F2D; font-size: 18px;"></i>
+                </div>
+                <div class="side-icon">
+                    <i class="fas fa-heart" style="color: #2C5F2D; font-size: 18px;"></i>
+                </div>
+                <div class="side-icon">
+                    <i class="fas fa-star" style="color: #2C5F2D; font-size: 18px;"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LA FINCA -->
+    <section id="finca" style="min-height: 100vh; background: white; padding: 80px 60px; display: flex; gap: 60px; align-items: center;">
+        <div style="flex: 1;">
+            <span style="color: #E891A8; font-size: 12px; font-weight: 600; letter-spacing: 2px;">NUESTRA HISTORIA</span>
+            <h2 style="font-size: 60px; color: #2C5F2D; margin: 20px 0; font-family: 'Fredoka', sans-serif;">La Finca</h2>
+            <p style="color: #666; line-height: 1.8; margin-bottom: 30px; font-size: 16px;">
+                En el corazón de Cantabria, entre montañas y cerca del mar Cantábrico, cultivamos nuestros aguacates con métodos tradicionales y tecnología sostenible.
+            </p>
+            <div style="display: flex; gap: 40px; margin-bottom: 30px;">
+                <div style="text-align: center;">
+                    <div style="font-size: 48px; color: #A8C686; font-weight: 700; font-family: 'Fredoka', sans-serif;">450</div>
+                    <div style="color: #666; font-size: 14px;">Árboles</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 48px; color: #E891A8; font-weight: 700; font-family: 'Fredoka', sans-serif;">15</div>
+                    <div style="color: #666; font-size: 14px;">Años</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 48px; color: #A8C686; font-weight: 700; font-family: 'Fredoka', sans-serif;">1</div>
+                    <div style="color: #666; font-size: 14px;">Vaca</div>
+                </div>
+            </div>
+            <button style="padding: 15px 40px; border: 2px solid #2C5F2D; background: transparent; color: #2C5F2D; border-radius: 30px; font-weight: 600; cursor: pointer; font-size: 14px;">Conoce más</button>
+        </div>
+        <div style="flex: 1;">
+            <div style="border-radius: 30px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.2); background: #f0f0f0; height: 400px; display: flex; align-items: center; justify-content: center;">
+                <i class="fas fa-play-circle" style="font-size: 80px; color: #E891A8; cursor: pointer;"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIDEO FULL -->
+    <section style="height: 100vh; background: #2C5F2D; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+        <div style="position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1920&h=1080&fit=crop') center/cover; opacity: 0.4;"></div>
+        <div style="position: relative; z-index: 10; text-align: center; color: white;">
+            <h2 style="font-size: 80px; font-family: 'Fredoka', sans-serif; margin-bottom: 20px;">Cultivando el futuro</h2>
+            <p style="font-size: 24px; opacity: 0.9;">Agricultura regenerativa y sostenible</p>
+        </div>
+    </section>
+
+    <!-- BLOG -->
+    <section id="blog" style="min-height: 100vh; background: #FEF3C7; padding: 80px 60px;">
+        <div style="text-align: center; margin-bottom: 60px;">
+            <span style="color: #E891A8; font-size: 12px; font-weight: 600; letter-spacing: 2px;">HISTORIAS</span>
+            <h2 style="font-size: 60px; color: #2C5F2D; margin-top: 10px; font-family: 'Fredoka', sans-serif;">Blog</h2>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; max-width: 1200px; margin: 0 auto;">
+            <article style="background: white; border-radius: 20px; overflow: hidden; cursor: pointer; transition: transform 0.3s; box-shadow: 0 4px 20px rgba(0,0,0,0.1);" onmouseover="this.style.transform='translateY(-10px)'" onmouseout="this.style.transform='translateY(0)'">
+                <div style="height: 250px; background: linear-gradient(135deg, #A8C686 0%, #2C5F2D 100%); display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-leaf" style="font-size: 60px; color: white; opacity: 0.5;"></i>
+                </div>
+                <div style="padding: 25px;">
+                    <span style="background: #A8C68620; color: #2C5F2D; padding: 5px 15px; border-radius: 20px; font-size: 12px; font-weight: 600;">Sostenibilidad</span>
+                    <h3 style="color: #2C5F2D; font-size: 20px; margin: 15px 0 10px; font-weight: 600;">Por qué el aguacate cántabro es diferente</h3>
+                    <p style="color: #666; font-size: 14px; line-height: 1.6;">El clima atlántico da a nuestros aguacates un sabor único...</p>
+                </div>
+            </article>
+            
+            <article style="background: white; border-radius: 20px; overflow: hidden; cursor: pointer; transition: transform 0.3s; box-shadow: 0 4px 20px rgba(0,0,0,0.1);" onmouseover="this.style.transform='translateY(-10px)'" onmouseout="this.style.transform='translateY(0)'">
+                <div style="height: 250px; background: linear-gradient(135deg, #E891A8 0%, #BE185D 100%); display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-utensils" style="font-size: 60px; color: white; opacity: 0.5;"></i>
+                </div>
+                <div style="padding: 25px;">
+                    <span style="background: #E891A820; color: #E891A8; padding: 5px 15px; border-radius: 20px; font-size: 12px; font-weight: 600;">Recetas</span>
+                    <h3 style="color: #2C5F2D; font-size: 20px; margin: 15px 0 10px; font-weight: 600;">El guacamole perfecto</h3>
+                    <p style="color: #666; font-size: 14px; line-height: 1.6;">Secretos de la abuela para un guacamole cremoso...</p>
+                </div>
+            </article>
+            
+            <article style="background: white; border-radius: 20px; overflow: hidden; cursor: pointer; transition: transform 0.3s; box-shadow: 0 4px 20px rgba(0,0,0,0.1);" onmouseover="this.style.transform='translateY(-10px)'" onmouseout="this.style.transform='translateY(0)'">
+                <div style="height: 250px; background: linear-gradient(135deg, #FCD34D 0%, #F59E0B 100%); display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-cow" style="font-size: 60px; color: white; opacity: 0.5;"></i>
+                </div>
+                <div style="padding: 25px;">
+                    <span style="background: #FCD34D20; color: #B45309; padding: 5px 15px; border-radius: 20px; font-size: 12px; font-weight: 600;">Vida en la finca</span>
+                    <h3 style="color: #2C5F2D; font-size: 20px; margin: 15px 0 10px; font-weight: 600;">Un día con nuestra vaca</h3>
+                    <p style="color: #666; font-size: 14px; line-height: 1.6;">Conoce a la estrella de GuacaNorth...</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" style="min-height: 100vh; background: white; padding: 80px 60px;">
+        <div style="text-align: center; margin-bottom: 60px;">
+            <span style="color: #A8C686; font-size: 12px; font-weight: 600; letter-spacing: 2px;">HABLEMOS</span>
+            <h2 style="font-size: 60px; color: #2C5F2D; margin-top: 10px; font-family: 'Fredoka', sans-serif;">Contacto</h2>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 1000px; margin: 0 auto;">
+            <!-- Particulares -->
+            <div style="background: #FEF3C7; padding: 40px; border-radius: 30px;">
+                <h3 style="color: #2C5F2D; font-size: 24px; margin-bottom: 30px; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-user" style="color: #E891A8;"></i>
+                    Particulares
+                </h3>
+                <form style="display: flex; flex-direction: column; gap: 20px;" onsubmit="event.preventDefault(); alert('Mensaje enviado!');">
+                    <input type="text" placeholder="Nombre" style="padding: 15px; border: none; border-radius: 10px; background: white; font-size: 14px;">
+                    <input type="email" placeholder="Email" style="padding: 15px; border: none; border-radius: 10px; background: white; font-size: 14px;">
+                    <textarea placeholder="Mensaje" style="padding: 15px; border: none; border-radius: 10px; background: white; height: 100px; resize: none; font-size: 14px;"></textarea>
+                    <button type="submit" style="padding: 15px; background: #E891A8; color: white; border: none; border-radius: 30px; font-weight: 600; cursor: pointer; font-size: 14px;">Enviar</button>
+                </form>
+            </div>
+            
+            <!-- Empresas -->
+            <div style="background: #2C5F2D; padding: 40px; border-radius: 30px; color: white;">
+                <h3 style="font-size: 24px; margin-bottom: 30px; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-building" style="color: #A8C686;"></i>
+                    Empresas
+                </h3>
+                <form style="display: flex; flex-direction: column; gap: 20px;" onsubmit="event.preventDefault(); alert('Consulta enviada!');">
+                    <input type="text" placeholder="Empresa" style="padding: 15px; border: none; border-radius: 10px; background: rgba(255,255,255,0.1); color: white; font-size: 14px;">
+                    <input type="email" placeholder="Email corporativo" style="padding: 15px; border: none; border-radius: 10px; background: rgba(255,255,255,0.1); color: white; font-size: 14px;">
+                    <textarea placeholder="Mensaje" style="padding: 15px; border: none; border-radius: 10px; background: rgba(255,255,255,0.1); color: white; height: 100px; resize: none; font-size: 14px;"></textarea>
+                    <button type="submit" style="padding: 15px; background: #A8C686; color: #2C5F2D; border: none; border-radius: 30px; font-weight: 600; cursor: pointer; font-size: 14px;">Enviar</button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Redes -->
+        <div style="display: flex; justify-content: center; gap: 40px; margin-top: 60px;">
+            <a href="#" style="display: flex; align-items: center; gap: 15px; color: #2C5F2D; text-decoration: none;">
+                <div style="width: 50px; height: 50px; background: #E891A820; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                    <i class="fab fa-instagram" style="color: #E891A8; font-size: 20px;"></i>
+                </div>
+                <div>
+                    <div style="font-weight: 600;">@guacanorth</div>
+                    <div style="font-size: 12px; color: #666;">Instagram</div>
+                </div>
+            </a>
+            <a href="#" style="display: flex; align-items: center; gap: 15px; color: #2C5F2D; text-decoration: none;">
+                <div style="width: 50px; height: 50px; background: #E891A820; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                    <i class="fab fa-tiktok" style="color: #E891A8; font-size: 20px;"></i>
+                </div>
+                <div>
+                    <div style="font-weight: 600;">@guacanorth</div>
+                    <div style="font-size: 12px; color: #666;">TikTok</div>
+                </div>
+            </a>
+            <a href="mailto:hola@guacanorth.es" style="display: flex; align-items: center; gap: 15px; color: #2C5F2D; text-decoration: none;">
+                <div style="width: 50px; height: 50px; background: #E891A820; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-envelope" style="color: #E891A8; font-size: 20px;"></i>
+                </div>
+                <div>
+                    <div style="font-weight: 600;">hola@guacanorth.es</div>
+                    <div style="font-size: 12px; color: #666;">Email</div>
+                </div>
+            </a>
+            <a href="tel:+34942123456" style="display: flex; align-items: center; gap: 15px; color: #2C5F2D; text-decoration: none;">
+                <div style="width: 50px; height: 50px; background: #E891A820; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-phone" style="color: #E891A8; font-size: 20px;"></i>
+                </div>
+                <div>
+                    <div style="font-weight: 600;">+34 942 123 456</div>
+                    <div style="font-size: 12px; color: #666;">Teléfono</div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- CART DRAWER -->
+    <div id="cart-drawer" style="position: fixed; inset: 0; z-index: 1000; display: none;">
+        <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.5);" onclick="toggleCart()"></div>
+        <div id="cart-panel" style="position: absolute; right: 0; top: 0; height: 100%; width: 400px; background: white; padding: 40px; transform: translateX(100%); transition: transform 0.3s;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                <h3 style="font-size: 24px; color: #2C5F2D; font-family: 'Fredoka', sans-serif;">Tu cesta</h3>
+                <button onclick="toggleCart()" style="background: none; border: none; cursor: pointer; font-size: 24px; color: #2C5F2D;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="cart-items" style="margin-bottom: 30px; max-height: 60vh; overflow-y: auto;">
+                <p style="color: #666; text-align: center; padding: 40px 0;">Tu cesta está vacía</p>
+            </div>
+            <div style="border-top: 2px solid #eee; padding-top: 20px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 20px; font-size: 20px; font-weight: 700; color: #2C5F2D;">
+                    <span>Total:</span>
+                    <span id="cart-total">0€</span>
+                </div>
+                <button style="width: 100%; padding: 18px; background: #E891A8; color: white; border: none; border-radius: 30px; font-weight: 600; cursor: pointer; text-transform: uppercase;">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const products = [
+            {
+                title: "Reserva tus aguacates",
+                desc: "Aguacates Hass seleccionados a mano especialmente para tu familia. Cultivados en Cantabria con métodos sostenibles y cosechados en su punto óptimo de maduración.",
+                image: "https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?w=400&h=400&fit=crop",
+                prices: ["12€", "22€", "45€", "80€"],
+                descs: ["1 kg", "2 kg", "5 kg", "10 kg"],
+                hasCountdown: true
+            },
+            {
+                title: "Miel de aguacate",
+                desc: "Miel 100% natural producida por nuestras abejas que polinizan los aguacates. Sabor delicado y propiedades únicas. Disponible todo el año.",
+                image: "https://images.unsplash.com/photo-1587049352846-4a222e784d578?w=400&h=400&fit=crop",
+                prices: ["8€", "15€", "28€", "50€"],
+                descs: ["500g", "1kg", "2kg", "5kg"],
+                hasCountdown: false
+            },
+            {
+                title: "Guacamole fresco",
+                desc: "Nuestro guacamole casero, preparado diariamente con aguacates de nuestra finca. Receta tradicional con cilantro, lima y un toque especial.",
+                image: "https://images.unsplash.com/photo-1546552356-3fae876a61ca?w=400&h=400&fit=crop",
+                prices: ["6€", "11€", "20€", "35€"],
+                descs: ["250g", "500g", "1kg", "2kg"],
+                hasCountdown: false
+            },
+            {
+                title: "Crema avellana-aguacate",
+                desc: "Deliciosa crema vegana de avellanas y aguacate. Perfecta para untar, sin azúcares añadidos. Un desayuno saludable y energético.",
+                image: "https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=400&h=400&fit=crop",
+                prices: ["8.50€", "16€", "30€", "55€"],
+                descs: ["200g", "400g", "800g", "2kg"],
+                hasCountdown: false
+            }
+        ];
+
+        let currentProduct = 0;
+        let selectedPrice = 0;
+        let cart = [];
+
+        function showProduct(index) {
+            currentProduct = index;
+            selectedPrice = 0;
+            updateDisplay();
+        }
+
+        function nextProduct() {
+            currentProduct = (currentProduct + 1) % products.length;
+            selectedPrice = 0;
+            updateDisplay();
+        }
+
+        function prevProduct() {
+            currentProduct = (currentProduct - 1 + products.length) % products.length;
+            selectedPrice = 0;
+            updateDisplay();
+        }
+
+        function selectPrice(index) {
+            selectedPrice = index;
+            document.querySelectorAll('.price-tab').forEach((el, i) => {
+                el.classList.toggle('active', i === index);
+            });
+        }
+
+        function updateDisplay() {
+            const p = products[currentProduct];
+            document.getElementById('prod-title').textContent = p.title;
+            document.getElementById('prod-desc').textContent = p.desc;
+            document.getElementById('main-img').src = p.image;
+            
+            // Countdown
+            const cd = document.getElementById('countdown');
+            cd.style.display = p.hasCountdown ? 'flex' : 'none';
+            
+            // Prices
+            const pricesContainer = document.getElementById('prices');
+            pricesContainer.innerHTML = p.prices.map((price, i) => `
+                <div class="price-tab ${i === 0 ? 'active' : ''}" onclick="selectPrice(${i})">
+                    <div style="font-size: 28px; font-weight: 700; color: #2C5F2D; font-family: 'Fredoka', sans-serif;">${price}</div>
+                    <div style="font-size: 11px; color: #999;">${p.descs[i]}</div>
+                </div>
+            `).join('');
+            
+            // Dots
+            document.querySelectorAll('.nav-dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentProduct);
+            });
+        }
+
+        function addToCart() {
+            const p = products[currentProduct];
+            cart.push({
+                name: p.title,
+                price: p.prices[selectedPrice],
+                desc: p.descs[selectedPrice]
+            });
+            updateCart();
+            toggleCart();
+        }
+
+        function updateCart() {
+            document.getElementById('cart-badge').textContent = cart.length;
+            const itemsContainer = document.getElementById('cart-items');
+            
+            if (cart.length === 0) {
+                itemsContainer.innerHTML = '<p style="color: #666; text-align: center; padding: 40px 0;">Tu cesta está vacía</p>';
+            } else {
+                itemsContainer.innerHTML = cart.map((item, i) => `
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px; background: #f9f9f9; border-radius: 10px; margin-bottom: 10px;">
+                        <div>
+                            <div style="font-weight: 600; color: #2C5F2D;">${item.name}</div>
+                            <div style="font-size: 12px; color: #666;">${item.desc}</div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <span style="font-weight: 700; color: #E891A8;">${item.price}</span>
+                            <button onclick="removeFromCart(${i})" style="background: none; border: none; cursor: pointer; color: #999;">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            const total = cart.reduce((sum, item) => sum + parseFloat(item.price.replace('€', '').replace(',', '.')), 0);
+            document.getElementById('cart-total').textContent = total.toFixed(2) + '€';
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const panel = document.getElementById('cart-panel');
+            
+            if (drawer.style.display === 'none') {
+                drawer.style.display = 'block';
+                setTimeout(() => panel.style.transform = 'translateX(0)', 10);
+            } else {
+                panel.style.transform = 'translateX(100%)';
+                setTimeout(() => drawer.style.display = 'none', 300);
+            }
+        }
+
+        // Countdown
+        setInterval(() => {
+            const days = Math.floor(Math.random() * 20) + 10;
+            const hours = Math.floor(Math.random() * 24);
+            const min = Math.floor(Math.random() * 60);
+            const sec = Math.floor(Math.random() * 60);
+            
+            document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('cd-min').textContent = String(min).padStart(2, '0');
+            document.getElementById('cd-sec').textContent = String(sec).padStart(2, '0');
+        }, 1000);
+
+        // Init
+        updateDisplay();
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GuacaNorth</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #FEF3C7;
+        }
+        
+        .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+        
+        .hero-section {
+            min-height: 100vh;
+            background: #FEF3C7;
+            position: relative;
+        }
+        
+        .big-title {
+            font-size: 160px;
+            font-weight: 700;
+            color: #A8C686;
+            line-height: 0.9;
+            letter-spacing: -5px;
+        }
+        
+        .subtitle {
+            font-size: 100px;
+            font-weight: 700;
+            color: #E891A8;
+            line-height: 0.9;
+            margin-left: 80px;
+        }
+        
+        .product-float {
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 30px 60px rgba(0,0,0,0.2));
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .side-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #FCD34D;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 15px;
+            transition: transform 0.3s;
+        }
+
+        .side-icon:hover {
+            transform: scale(1.1);
+        }
+        
+        .nav-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #2C5F2D;
+            opacity: 0.3;
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+        
+        .nav-dot.active {
+            opacity: 1;
+            background: #E891A8;
+        }
+        
+        .price-tab {
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            padding-bottom: 5px;
+            transition: all 0.3s;
+        }
+        
+        .price-tab.active,
+        .price-tab:hover {
+            border-bottom-color: #E891A8;
+        }
+        
+        .product-img {
+            width: 400px;
+            height: 400px;
+            object-fit: contain;
+        }
+        
+        .right-bg {
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 35%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(168, 198, 134, 0.3) 0%, rgba(168, 198, 134, 0.1) 100%);
+            border-radius: 200px 0 0 200px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO -->
+    <section class="hero-section">
+        <!-- Nav -->
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px 60px;">
+            <div style="font-size: 12px; font-weight: 600; color: #2C5F2D; letter-spacing: 2px;">FRESH FRUITS.</div>
+            <div style="display: flex; gap: 40px;">
+                <a href="#" style="text-decoration: none; color: #2C5F2D; font-size: 12px; font-weight: 600; letter-spacing: 1px; border-bottom: 2px solid #E891A8; padding-bottom: 4px;">SHOP</a>
+                <a href="#finca" style="text-decoration: none; color: #2C5F2D; font-size: 12px; font-weight: 600; letter-spacing: 1px;">ABOUT</a>
+                <a href="#blog" style="text-decoration: none; color: #2C5F2D; font-size: 12px; font-weight: 600; letter-spacing: 1px;">BLOG</a>
+                <a href="#contacto" style="text-decoration: none; color: #2C5F2D; font-size: 12px; font-weight: 600; letter-spacing: 1px;">CONTACT US</a>
+            </div>
+            <div style="display: flex; gap: 15px;">
+                <div style="width: 35px; height: 35px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                    <i class="fas fa-search" style="color: #2C5F2D; font-size: 14px;"></i>
+                </div>
+                <div style="width: 35px; height: 35px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                    <i class="fas fa-user" style="color: #2C5F2D; font-size: 14px;"></i>
+                </div>
+                <div style="width: 35px; height: 35px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: relative;" onclick="toggleCart()">
+                    <i class="fas fa-shopping-bag" style="color: #2C5F2D; font-size: 14px;"></i>
+                    <span id="cart-badge" style="position: absolute; top: -5px; right: -5px; background: #E891A8; color: white; width: 20px; height: 20px; border-radius: 50%; font-size: 11px; display: flex; align-items: center; justify-content: center; font-weight: bold;">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div style="display: flex; position: relative; padding: 40px 60px; height: calc(100vh - 100px);">
+            
+            <!-- Left Side -->
+            <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; position: relative; z-index: 10;">
+                
+                <!-- Dots -->
+                <div style="position: absolute; left: 20px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column;">
+                    <div class="nav-dot active" onclick="showProduct(0)"></div>
+                    <div class="nav-dot" onclick="showProduct(1)"></div>
+                    <div class="nav-dot" onclick="showProduct(2)"></div>
+                    <div class="nav-dot" onclick="showProduct(3)"></div>
+                </div>
+
+                <h1 class="big-title font-display">GUACA</h1>
+                <h2 class="subtitle font-display">north</h2>
+
+                <div style="margin-top: 40px; max-width: 450px; margin-left: 40px;">
+                    <h3 id="prod-title" style="font-size: 24px; color: #2C5F2D; margin-bottom: 15px; font-weight: 600;">Reserva tus aguacates</h3>
+                    <p id="prod-desc" style="font-size: 14px; color: #666; line-height: 1.6; margin-bottom: 25px;">Aguacates Hass seleccionados a mano especialmente para tu familia. Cultivados en Cantabria con métodos sostenibles.</p>
+                    
+                    <!-- Countdown -->
+                    <div id="countdown" style="display: flex; gap: 20px; margin-bottom: 30px; background: white; padding: 20px 25px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: fit-content;">
+                        <div style="text-align: center;">
+                            <div id="cd-days" style="font-size: 28px; font-weight: 700; color: #E891A8; font-family: 'Fredoka', sans-serif;">15</div>
+                            <div style="font-size: 10px; color: #666; text-transform: uppercase;">Días</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div id="cd-hours" style="font-size: 28px; font-weight: 700; color: #E891A8; font-family: 'Fredoka', sans-serif;">08</div>
+                            <div style="font-size: 10px; color: #666; text-transform: uppercase;">Horas</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div id="cd-min" style="font-size: 28px; font-weight: 700; color: #E891A8; font-family: 'Fredoka', sans-serif;">45</div>
+                            <div style="font-size: 10px; color: #666; text-transform: uppercase;">Min</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div id="cd-sec" style="font-size: 28px; font-weight: 700; color: #E891A8; font-family: 'Fredoka', sans-serif;">30</div>
+                            <div style="font-size: 10px; color: #666; text-transform: uppercase;">Seg</div>
+                        </div>
+                    </div>
+
+                    <!-- Prices -->
+                    <div id="prices" style="display: flex; gap: 30px; margin-bottom: 30px;">
+                        <div class="price-tab active" onclick="selectPrice(0)">
+                            <div style="font-size: 28px; font-weight: 700; color: #2C5F2D; font-family: 'Fredoka', sans-serif;">12€</div>
+                            <div style="font-size: 11px; color: #999;">1 kg</div>
+                        </div>
+                        <div class="price-tab" onclick="selectPrice(1)">
+                            <div style="font-size: 28px; font-weight: 700; color: #2C5F2D; font-family: 'Fredoka', sans-serif;">22€</div>
+                            <div style="font-size: 11px; color: #999;">2 kg</div>
+                        </div>
+                        <div class="price-tab" onclick="selectPrice(2)">
+                            <div style="font-size: 28px; font-weight: 700; color: #2C5F2D; font-family: 'Fredoka', sans-serif;">45€</div>
+                            <div style="font-size: 11px; color: #999;">5 kg</div>
+                        </div>
+                        <div class="price-tab" onclick="selectPrice(3)">
+                            <div style="font-size: 28px; font-weight: 700; color: #2C5F2D; font-family: 'Fredoka', sans-serif;">80€</div>
+                            <div style="font-size: 11px; color: #999;">10 kg</div>
+                        </div>
+                    </div>
+
+                    <button onclick="addToCart()" style="background: #E891A8; color: white; border: none; padding: 18px 50px; border-radius: 30px; font-size: 14px; font-weight: 600; letter-spacing: 1px; cursor: pointer; text-transform: uppercase; box-shadow: 0 4px 15px rgba(232, 145, 168, 0.4); transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">Add to Cart</button>
+
+                    <!-- Arrows -->
+                    <div style="display: flex; gap: 15px; margin-top: 40px;">
+                        <button onclick="prevProduct()" style="width: 45px; height: 45px; border-radius: 50%; border: 2px solid #2C5F2D; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s;" onmouseover="this.style.background='#2C5F2D'; this.querySelector('i').style.color='white'" onmouseout="this.style.background='transparent'; this.querySelector('i').style.color='#2C5F2D'">
+                            <i class="fas fa-arrow-left" style="color: #2C5F2D; font-size: 14px;"></i>
+                        </button>
+                        <button onclick="nextProduct()" style="width: 45px; height: 45px; border-radius: 50%; border: 2px solid #2C5F2D; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s;" onmouseover="this.style.background='#2C5F2D'; this.querySelector('i').style.color='white'" onmouseout="this.style.background='transparent'; this.querySelector('i').style.color='#2C5F2D'">
+                            <i class="fas fa-arrow-right" style="color: #2C5F2D; font-size: 14px;"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center Image -->
+            <div style="position: absolute; left: 40%; top: 55%; transform: translate(-50%, -50%); z-index: 5;">
+                <img id="main-img" src="https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?w=400&h=400&fit=crop" class="product-float product-img" alt="Producto" style="border-radius: 20px;">
+            </div>
+
+            <!-- Right Side -->
+            <div class="right-bg"></div>
+            
+            <!-- Side Icons -->
+            <div style="position: absolute; right: 40px; top: 50%; transform: translateY(-50%); z-index: 20;">
+                <div class="side-icon">
+                    <i class="fas fa-search" style="color: #2C5F2D; font-size: 18px;"></i>
+                </div>
+                <div class="side-icon">
+                    <i class="fas fa-heart" style="color: #2C5F2D; font-size: 18px;"></i>
+                </div>
+                <div class="side-icon">
+                    <i class="fas fa-star" style="color: #2C5F2D; font-size: 18px;"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LA FINCA -->
+    <section id="finca" style="min-height: 100vh; background: white; padding: 80px 60px; display: flex; gap: 60px; align-items: center;">
+        <div style="flex: 1;">
+            <span style="color: #E891A8; font-size: 12px; font-weight: 600; letter-spacing: 2px;">NUESTRA HISTORIA</span>
+            <h2 style="font-size: 60px; color: #2C5F2D; margin: 20px 0; font-family: 'Fredoka', sans-serif;">La Finca</h2>
+            <p style="color: #666; line-height: 1.8; margin-bottom: 30px; font-size: 16px;">
+                En el corazón de Cantabria, entre montañas y cerca del mar Cantábrico, cultivamos nuestros aguacates con métodos tradicionales y tecnología sostenible.
+            </p>
+            <div style="display: flex; gap: 40px; margin-bottom: 30px;">
+                <div style="text-align: center;">
+                    <div style="font-size: 48px; color: #A8C686; font-weight: 700; font-family: 'Fredoka', sans-serif;">450</div>
+                    <div style="color: #666; font-size: 14px;">Árboles</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 48px; color: #E891A8; font-weight: 700; font-family: 'Fredoka', sans-serif;">15</div>
+                    <div style="color: #666; font-size: 14px;">Años</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 48px; color: #A8C686; font-weight: 700; font-family: 'Fredoka', sans-serif;">1</div>
+                    <div style="color: #666; font-size: 14px;">Vaca</div>
+                </div>
+            </div>
+            <button style="padding: 15px 40px; border: 2px solid #2C5F2D; background: transparent; color: #2C5F2D; border-radius: 30px; font-weight: 600; cursor: pointer; font-size: 14px;">Conoce más</button>
+        </div>
+        <div style="flex: 1;">
+            <div style="border-radius: 30px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.2); background: #f0f0f0; height: 400px; display: flex; align-items: center; justify-content: center;">
+                <i class="fas fa-play-circle" style="font-size: 80px; color: #E891A8; cursor: pointer;"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIDEO FULL -->
+    <section style="height: 100vh; background: #2C5F2D; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+        <div style="position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1920&h=1080&fit=crop') center/cover; opacity: 0.4;"></div>
+        <div style="position: relative; z-index: 10; text-align: center; color: white;">
+            <h2 style="font-size: 80px; font-family: 'Fredoka', sans-serif; margin-bottom: 20px;">Cultivando el futuro</h2>
+            <p style="font-size: 24px; opacity: 0.9;">Agricultura regenerativa y sostenible</p>
+        </div>
+    </section>
+
+    <!-- BLOG -->
+    <section id="blog" style="min-height: 100vh; background: #FEF3C7; padding: 80px 60px;">
+        <div style="text-align: center; margin-bottom: 60px;">
+            <span style="color: #E891A8; font-size: 12px; font-weight: 600; letter-spacing: 2px;">HISTORIAS</span>
+            <h2 style="font-size: 60px; color: #2C5F2D; margin-top: 10px; font-family: 'Fredoka', sans-serif;">Blog</h2>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; max-width: 1200px; margin: 0 auto;">
+            <article style="background: white; border-radius: 20px; overflow: hidden; cursor: pointer; transition: transform 0.3s; box-shadow: 0 4px 20px rgba(0,0,0,0.1);" onmouseover="this.style.transform='translateY(-10px)'" onmouseout="this.style.transform='translateY(0)'">
+                <div style="height: 250px; background: linear-gradient(135deg, #A8C686 0%, #2C5F2D 100%); display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-leaf" style="font-size: 60px; color: white; opacity: 0.5;"></i>
+                </div>
+                <div style="padding: 25px;">
+                    <span style="background: #A8C68620; color: #2C5F2D; padding: 5px 15px; border-radius: 20px; font-size: 12px; font-weight: 600;">Sostenibilidad</span>
+                    <h3 style="color: #2C5F2D; font-size: 20px; margin: 15px 0 10px; font-weight: 600;">Por qué el aguacate cántabro es diferente</h3>
+                    <p style="color: #666; font-size: 14px; line-height: 1.6;">El clima atlántico da a nuestros aguacates un sabor único...</p>
+                </div>
+            </article>
+            
+            <article style="background: white; border-radius: 20px; overflow: hidden; cursor: pointer; transition: transform 0.3s; box-shadow: 0 4px 20px rgba(0,0,0,0.1);" onmouseover="this.style.transform='translateY(-10px)'" onmouseout="this.style.transform='translateY(0)'">
+                <div style="height: 250px; background: linear-gradient(135deg, #E891A8 0%, #BE185D 100%); display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-utensils" style="font-size: 60px; color: white; opacity: 0.5;"></i>
+                </div>
+                <div style="padding: 25px;">
+                    <span style="background: #E891A820; color: #E891A8; padding: 5px 15px; border-radius: 20px; font-size: 12px; font-weight: 600;">Recetas</span>
+                    <h3 style="color: #2C5F2D; font-size: 20px; margin: 15px 0 10px; font-weight: 600;">El guacamole perfecto</h3>
+                    <p style="color: #666; font-size: 14px; line-height: 1.6;">Secretos de la abuela para un guacamole cremoso...</p>
+                </div>
+            </article>
+            
+            <article style="background: white; border-radius: 20px; overflow: hidden; cursor: pointer; transition: transform 0.3s; box-shadow: 0 4px 20px rgba(0,0,0,0.1);" onmouseover="this.style.transform='translateY(-10px)'" onmouseout="this.style.transform='translateY(0)'">
+                <div style="height: 250px; background: linear-gradient(135deg, #FCD34D 0%, #F59E0B 100%); display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-cow" style="font-size: 60px; color: white; opacity: 0.5;"></i>
+                </div>
+                <div style="padding: 25px;">
+                    <span style="background: #FCD34D20; color: #B45309; padding: 5px 15px; border-radius: 20px; font-size: 12px; font-weight: 600;">Vida en la finca</span>
+                    <h3 style="color: #2C5F2D; font-size: 20px; margin: 15px 0 10px; font-weight: 600;">Un día con nuestra vaca</h3>
+                    <p style="color: #666; font-size: 14px; line-height: 1.6;">Conoce a la estrella de GuacaNorth...</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" style="min-height: 100vh; background: white; padding: 80px 60px;">
+        <div style="text-align: center; margin-bottom: 60px;">
+            <span style="color: #A8C686; font-size: 12px; font-weight: 600; letter-spacing: 2px;">HABLEMOS</span>
+            <h2 style="font-size: 60px; color: #2C5F2D; margin-top: 10px; font-family: 'Fredoka', sans-serif;">Contacto</h2>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 1000px; margin: 0 auto;">
+            <!-- Particulares -->
+            <div style="background: #FEF3C7; padding: 40px; border-radius: 30px;">
+                <h3 style="color: #2C5F2D; font-size: 24px; margin-bottom: 30px; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-user" style="color: #E891A8;"></i>
+                    Particulares
+                </h3>
+                <form style="display: flex; flex-direction: column; gap: 20px;" onsubmit="event.preventDefault(); alert('Mensaje enviado!');">
+                    <input type="text" placeholder="Nombre" style="padding: 15px; border: none; border-radius: 10px; background: white; font-size: 14px;">
+                    <input type="email" placeholder="Email" style="padding: 15px; border: none; border-radius: 10px; background: white; font-size: 14px;">
+                    <textarea placeholder="Mensaje" style="padding: 15px; border: none; border-radius: 10px; background: white; height: 100px; resize: none; font-size: 14px;"></textarea>
+                    <button type="submit" style="padding: 15px; background: #E891A8; color: white; border: none; border-radius: 30px; font-weight: 600; cursor: pointer; font-size: 14px;">Enviar</button>
+                </form>
+            </div>
+            
+            <!-- Empresas -->
+            <div style="background: #2C5F2D; padding: 40px; border-radius: 30px; color: white;">
+                <h3 style="font-size: 24px; margin-bottom: 30px; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-building" style="color: #A8C686;"></i>
+                    Empresas
+                </h3>
+                <form style="display: flex; flex-direction: column; gap: 20px;" onsubmit="event.preventDefault(); alert('Consulta enviada!');">
+                    <input type="text" placeholder="Empresa" style="padding: 15px; border: none; border-radius: 10px; background: rgba(255,255,255,0.1); color: white; font-size: 14px;">
+                    <input type="email" placeholder="Email corporativo" style="padding: 15px; border: none; border-radius: 10px; background: rgba(255,255,255,0.1); color: white; font-size: 14px;">
+                    <textarea placeholder="Mensaje" style="padding: 15px; border: none; border-radius: 10px; background: rgba(255,255,255,0.1); color: white; height: 100px; resize: none; font-size: 14px;"></textarea>
+                    <button type="submit" style="padding: 15px; background: #A8C686; color: #2C5F2D; border: none; border-radius: 30px; font-weight: 600; cursor: pointer; font-size: 14px;">Enviar</button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Redes -->
+        <div style="display: flex; justify-content: center; gap: 40px; margin-top: 60px;">
+            <a href="#" style="display: flex; align-items: center; gap: 15px; color: #2C5F2D; text-decoration: none;">
+                <div style="width: 50px; height: 50px; background: #E891A820; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                    <i class="fab fa-instagram" style="color: #E891A8; font-size: 20px;"></i>
+                </div>
+                <div>
+                    <div style="font-weight: 600;">@guacanorth</div>
+                    <div style="font-size: 12px; color: #666;">Instagram</div>
+                </div>
+            </a>
+            <a href="#" style="display: flex; align-items: center; gap: 15px; color: #2C5F2D; text-decoration: none;">
+                <div style="width: 50px; height: 50px; background: #E891A820; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                    <i class="fab fa-tiktok" style="color: #E891A8; font-size: 20px;"></i>
+                </div>
+                <div>
+                    <div style="font-weight: 600;">@guacanorth</div>
+                    <div style="font-size: 12px; color: #666;">TikTok</div>
+                </div>
+            </a>
+            <a href="mailto:hola@guacanorth.es" style="display: flex; align-items: center; gap: 15px; color: #2C5F2D; text-decoration: none;">
+                <div style="width: 50px; height: 50px; background: #E891A820; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-envelope" style="color: #E891A8; font-size: 20px;"></i>
+                </div>
+                <div>
+                    <div style="font-weight: 600;">hola@guacanorth.es</div>
+                    <div style="font-size: 12px; color: #666;">Email</div>
+                </div>
+            </a>
+            <a href="tel:+34942123456" style="display: flex; align-items: center; gap: 15px; color: #2C5F2D; text-decoration: none;">
+                <div style="width: 50px; height: 50px; background: #E891A820; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-phone" style="color: #E891A8; font-size: 20px;"></i>
+                </div>
+                <div>
+                    <div style="font-weight: 600;">+34 942 123 456</div>
+                    <div style="font-size: 12px; color: #666;">Teléfono</div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- CART DRAWER -->
+    <div id="cart-drawer" style="position: fixed; inset: 0; z-index: 1000; display: none;">
+        <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.5);" onclick="toggleCart()"></div>
+        <div id="cart-panel" style="position: absolute; right: 0; top: 0; height: 100%; width: 400px; background: white; padding: 40px; transform: translateX(100%); transition: transform 0.3s;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                <h3 style="font-size: 24px; color: #2C5F2D; font-family: 'Fredoka', sans-serif;">Tu cesta</h3>
+                <button onclick="toggleCart()" style="background: none; border: none; cursor: pointer; font-size: 24px; color: #2C5F2D;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="cart-items" style="margin-bottom: 30px; max-height: 60vh; overflow-y: auto;">
+                <p style="color: #666; text-align: center; padding: 40px 0;">Tu cesta está vacía</p>
+            </div>
+            <div style="border-top: 2px solid #eee; padding-top: 20px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 20px; font-size: 20px; font-weight: 700; color: #2C5F2D;">
+                    <span>Total:</span>
+                    <span id="cart-total">0€</span>
+                </div>
+                <button style="width: 100%; padding: 18px; background: #E891A8; color: white; border: none; border-radius: 30px; font-weight: 600; cursor: pointer; text-transform: uppercase;">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const products = [
+            {
+                title: "Reserva tus aguacates",
+                desc: "Aguacates Hass seleccionados a mano especialmente para tu familia. Cultivados en Cantabria con métodos sostenibles y cosechados en su punto óptimo de maduración.",
+                image: "https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?w=400&h=400&fit=crop",
+                prices: ["12€", "22€", "45€", "80€"],
+                descs: ["1 kg", "2 kg", "5 kg", "10 kg"],
+                hasCountdown: true
+            },
+            {
+                title: "Miel de aguacate",
+                desc: "Miel 100% natural producida por nuestras abejas que polinizan los aguacates. Sabor delicado y propiedades únicas. Disponible todo el año.",
+                image: "https://images.unsplash.com/photo-1587049352846-4a222e784d578?w=400&h=400&fit=crop",
+                prices: ["8€", "15€", "28€", "50€"],
+                descs: ["500g", "1kg", "2kg", "5kg"],
+                hasCountdown: false
+            },
+            {
+                title: "Guacamole fresco",
+                desc: "Nuestro guacamole casero, preparado diariamente con aguacates de nuestra finca. Receta tradicional con cilantro, lima y un toque especial.",
+                image: "https://images.unsplash.com/photo-1546552356-3fae876a61ca?w=400&h=400&fit=crop",
+                prices: ["6€", "11€", "20€", "35€"],
+                descs: ["250g", "500g", "1kg", "2kg"],
+                hasCountdown: false
+            },
+            {
+                title: "Crema avellana-aguacate",
+                desc: "Deliciosa crema vegana de avellanas y aguacate. Perfecta para untar, sin azúcares añadidos. Un desayuno saludable y energético.",
+                image: "https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=400&h=400&fit=crop",
+                prices: ["8.50€", "16€", "30€", "55€"],
+                descs: ["200g", "400g", "800g", "2kg"],
+                hasCountdown: false
+            }
+        ];
+
+        let currentProduct = 0;
+        let selectedPrice = 0;
+        let cart = [];
+
+        function showProduct(index) {
+            currentProduct = index;
+            selectedPrice = 0;
+            updateDisplay();
+        }
+
+        function nextProduct() {
+            currentProduct = (currentProduct + 1) % products.length;
+            selectedPrice = 0;
+            updateDisplay();
+        }
+
+        function prevProduct() {
+            currentProduct = (currentProduct - 1 + products.length) % products.length;
+            selectedPrice = 0;
+            updateDisplay();
+        }
+
+        function selectPrice(index) {
+            selectedPrice = index;
+            document.querySelectorAll('.price-tab').forEach((el, i) => {
+                el.classList.toggle('active', i === index);
+            });
+        }
+
+        function updateDisplay() {
+            const p = products[currentProduct];
+            document.getElementById('prod-title').textContent = p.title;
+            document.getElementById('prod-desc').textContent = p.desc;
+            document.getElementById('main-img').src = p.image;
+            
+            // Countdown
+            const cd = document.getElementById('countdown');
+            cd.style.display = p.hasCountdown ? 'flex' : 'none';
+            
+            // Prices
+            const pricesContainer = document.getElementById('prices');
+            pricesContainer.innerHTML = p.prices.map((price, i) => `
+                <div class="price-tab ${i === 0 ? 'active' : ''}" onclick="selectPrice(${i})">
+                    <div style="font-size: 28px; font-weight: 700; color: #2C5F2D; font-family: 'Fredoka', sans-serif;">${price}</div>
+                    <div style="font-size: 11px; color: #999;">${p.descs[i]}</div>
+                </div>
+            `).join('');
+            
+            // Dots
+            document.querySelectorAll('.nav-dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentProduct);
+            });
+        }
+
+        function addToCart() {
+            const p = products[currentProduct];
+            cart.push({
+                name: p.title,
+                price: p.prices[selectedPrice],
+                desc: p.descs[selectedPrice]
+            });
+            updateCart();
+            toggleCart();
+        }
+
+        function updateCart() {
+            document.getElementById('cart-badge').textContent = cart.length;
+            const itemsContainer = document.getElementById('cart-items');
+            
+            if (cart.length === 0) {
+                itemsContainer.innerHTML = '<p style="color: #666; text-align: center; padding: 40px 0;">Tu cesta está vacía</p>';
+            } else {
+                itemsContainer.innerHTML = cart.map((item, i) => `
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px; background: #f9f9f9; border-radius: 10px; margin-bottom: 10px;">
+                        <div>
+                            <div style="font-weight: 600; color: #2C5F2D;">${item.name}</div>
+                            <div style="font-size: 12px; color: #666;">${item.desc}</div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <span style="font-weight: 700; color: #E891A8;">${item.price}</span>
+                            <button onclick="removeFromCart(${i})" style="background: none; border: none; cursor: pointer; color: #999;">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            const total = cart.reduce((sum, item) => sum + parseFloat(item.price.replace('€', '').replace(',', '.')), 0);
+            document.getElementById('cart-total').textContent = total.toFixed(2) + '€';
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const panel = document.getElementById('cart-panel');
+            
+            if (drawer.style.display === 'none') {
+                drawer.style.display = 'block';
+                setTimeout(() => panel.style.transform = 'translateX(0)', 10);
+            } else {
+                panel.style.transform = 'translateX(100%)';
+                setTimeout(() => drawer.style.display = 'none', 300);
+            }
+        }
+
+        // Countdown
+        setInterval(() => {
+            const days = Math.floor(Math.random() * 20) + 10;
+            const hours = Math.floor(Math.random() * 24);
+            const min = Math.floor(Math.random() * 60);
+            const sec = Math.floor(Math.random() * 60);
+            
+            document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('cd-min').textContent = String(min).padStart(2, '0');
+            document.getElementById('cd-sec').textContent = String(sec).padStart(2, '0');
+        }, 1000);
+
+        // Init
+        updateDisplay();
+    </script>
+</body>
+</html>
